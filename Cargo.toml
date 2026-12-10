@@ -1,0 +1,32 @@
+[package]
+name = "pokerodds"
+version = "0.1.0"
+edition = "2021"
+description = "Poker odds calculator: exact Texas Hold'em equity by full board enumeration"
+license = "MIT"
+repository = "https://github.com/Roadplaslicer/poker-odds-calculator"
+readme = "README.md"
+keywords = ["poker", "holdem", "equity", "odds", "evaluator"]
+categories = ["games", "command-line-utilities"]
+
+[lib]
+name = "pokerodds"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "pokerodds"
+path = "src/bin/pokerodds.rs"
+
+[features]
+default = []
+python = ["dep:pyo3"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py39"], optional = true }
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+[profile.test]
+opt-level = 3
